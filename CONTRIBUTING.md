@@ -41,6 +41,10 @@ for p in on qc ns yt; do uv run python src/roadless/${p}_roadless.py [--strict];
 uv run python src/roadless/nb_roadless.py
 for p in nl mb; do uv run python src/roadless/${p}_roadless.py [--strict]; done
 uv run python src/roadless/nt_roadless.py
+# SK and PEI from the Poley compilation (first run extracts it, a few minutes), NB strict
+uv run python src/roadless/sk_roadless.py
+uv run python src/roadless/pe_roadless.py
+uv run python src/roadless/nb_roadless.py --strict
 # Paper Tables 2 and 4 to CSV, comparison with our runs, consolidated table
 uv run python src/roadless/paper_tables.py
 uv run python src/roadless/compare_to_paper.py

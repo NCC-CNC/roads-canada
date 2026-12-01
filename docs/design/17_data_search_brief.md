@@ -59,11 +59,16 @@ the paper (46.5% against 47.0%). Kept below for the record.
 - Why: the Forest Roads layer (Socrata `gnb.socrata.com`, id `udwq-sw5i`) has
   geometry only, so NB has no strict variant. NB is 3.4% roadless, the least
   certain large difference.
+- Update 2026-12-01 (note 19): the compilation's copy keeps the `CODE` class
+  (F1 to F5; F4 is logging roads inside harvest blocks). Strict variant done.
+  What is still worth asking: whether F4 roads are in use.
 - Need: a status, class or year field for the same roads.
 - Where: NB Department of Natural Resources (owner of the IRIU portal data).
 
 ### 4. Saskatchewan and PEI, newer public sources
 
+- Update 2026-12-01 (note 19): SK and PEI now run from the compilation (SK
+  45.9% roadless, PEI 3.0%).
 - Why: the compilation gives the paper's edition, but it is old and private.
   A public current layer would be citable and refreshable.
 - Saskatchewan: `egis@gov.sk.ca`. SURN is NRN-derived and adds no roads. GeoHub

@@ -7,6 +7,9 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
+- Saskatchewan, PEI and New Brunswick strict runs from the Poley compilation
+  (`poley.py`, `sk_roadless.py`, `pe_roadless.py`, `nb_roadless.py --strict`),
+  SK, PEI and Alberta 2018 columns in `summary_table.py`, and design note 19.
 - Roadless-area pipeline (issues #3, #4, #5): OSM, NRN and provincial dataset
   loaders, OSM change detection, a resumable multi-province runner, paper
   Tables 2 and 4 as CSV with a comparison, a consolidated results table, and
