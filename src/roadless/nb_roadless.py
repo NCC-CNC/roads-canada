@@ -16,10 +16,10 @@ unaffected, but `road_km` double counts that overlap. The paper used no
 provincial NB dataset (Table 2: GRIP, gROADS, OSM, SC, NRN only).
 
 `--strict` (note 19) uses the Poley compilation's copy of the Forest Roads
-(`poley.py`), which keeps the CODE class: F1 primary, F2 secondary, F3 tertiary
-or limited access, F4 logging roads built within harvest blocks, F5 hand-
-digitized by the paper's authors, type unknown. Strict keeps NBRN plus F1 to F3
-only, as an upper bound on roadless area. Not for public release (issue #32).
+(`poley.py`), which keeps the CODE class (definitions are in the private
+compilation metadata, withheld; see note 19). Strict keeps NBRN plus the
+higher classes only, as an upper bound on roadless area. Not for public
+release (issue #32).
 Usage: uv run python src/roadless/nb_roadless.py [--strict]
 Output: data/processed/nb[_strict]/new-brunswick/
 """

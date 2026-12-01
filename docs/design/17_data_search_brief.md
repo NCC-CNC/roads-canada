@@ -10,14 +10,14 @@ The 2021 Poley compilation is in
 `data/external/poley2022/canada_linear_features/` (layer `roads_merge` in
 `roads.gdb`). Filter on `SOURCE_DS`:
 
-| Wanted | `SOURCE_DS` | km |
-| --- | --- | --- |
-| Saskatchewan Human Footprint | `SK_HFP` | 74,578 |
-| PEI forest roads | `PEI_FORESTROADS` | 921 |
-| BEAD 2010 and 2015 (MB, NT) | `BEAD2010`, `BEAD2015` | 4,394 and 11,718 |
-| Manitoba MLI 20K | `MLI_20K_TL` | 84,095 |
-| NB Forest Roads and hand-digitized additions | `NB_FORESTROADS`, `NB_FORESTROADS_ADDED` | 64,359 and 13,490 |
-| Alberta HFP (clipped, merged) | `AB_HFP` | 152,068 |
+| Wanted | `SOURCE_DS` |
+| --- | --- |
+| Saskatchewan Human Footprint | `SK_HFP` |
+| PEI forest roads | `PEI_FORESTROADS` |
+| BEAD 2010 and 2015 (MB, NT) | `BEAD2010`, `BEAD2015` |
+| Manitoba MLI 20K | `MLI_20K_TL` |
+| NB Forest Roads and hand-digitized additions | `NB_FORESTROADS`, `NB_FORESTROADS_ADDED` |
+| Alberta HFP (clipped, merged) | `AB_HFP` |
 
 Caveats: each lower-priority source was erased inside a buffer around higher
 ones, so these are the parts the NRN and others did not cover. The metadata
@@ -59,23 +59,42 @@ the paper (46.5% against 47.0%). Kept below for the record.
 - Why: the Forest Roads layer (Socrata `gnb.socrata.com`, id `udwq-sw5i`) has
   geometry only, so NB has no strict variant. NB is 3.4% roadless, the least
   certain large difference.
-- Update 2026-12-01 (note 19): the compilation's copy keeps the `CODE` class
-  (F1 to F5; F4 is logging roads inside harvest blocks). Strict variant done.
-  What is still worth asking: whether F4 roads are in use.
+- Update 2026-12-01 (note 19): the compilation's copy keeps a class field.
+  A strict variant was run locally (figures withheld, issue #32). What is
+  still worth asking: whether the logging roads inside harvest blocks are in
+  use.
+- Request sent 2026-12-01 to the Forest Roads open data contact (note 16).
+- Search 2026-12-01: no public dataset separates in-use roads from logging roads. The
+  GNB OpenData folder at `gis-erd-der.gnb.ca` has 65 services; the only road
+  one is `OpenData/ForestRoads` (186,152 features; fields `OBJECTID`,
+  `GLOBALID`, `Shape__Length` only). A "Crown Designated Road Network" was only
+  a search snippet and the GNB crown-roads page returned 404. The Forest
+  Management Manual Schedule E mentions a Designated Road database per
+  licence, probably internal.
+- Suggestion, unchecked: the NBRN layer at `geonb.snb.ca`
+  (`GeoNB_Basemap_Topo` MapServer layer 6) may have a Primary Forest Road
+  category.
 - Need: a status, class or year field for the same roads.
 - Where: NB Department of Natural Resources (owner of the IRIU portal data).
 
 ### 4. Saskatchewan and PEI, newer public sources
 
-- Update 2026-12-01 (note 19): SK and PEI now run from the compilation (SK
-  45.9% roadless, PEI 3.0%).
+- Update 2026-12-01 (note 19): SK and PEI now run from the compilation (figures
+  withheld until the licence is settled, issue #32).
 - Why: the compilation gives the paper's edition, but it is old and private.
   A public current layer would be citable and refreshable.
 - Saskatchewan: `egis@gov.sk.ca`. SURN is NRN-derived and adds no roads. GeoHub
   has forest boundary and cover layers but no road layer found.
 - PEI: forestry or environment branch. The public centreline layer (16,910
   features) duplicates the NRN.
-- Drafts: note 16.
+- Requests sent 2026-12-01 (note 16); no replies yet.
+- Saskatchewan ROADSEG (GeoHub item `e2477059552f4c7e9b1370a9e94778e7`, GOS
+  Standard Unrestricted Use Data Licence v2.0; 300,941 features per GeoHub,
+  303,529 in our `data/raw/sk_roadseg.gpkg`, 250,991 km) was run 2026-12-01
+  against the current NRN with the same method. NRN only: 56.85% roadless
+  (249,914 km, 8,001 patches). ROADSEG only: 56.67% (7,994 patches). NRN plus
+  ROADSEG: 56.67% (7,986 patches). It is redundant and adds no forest or
+  resource roads.
 
 ### 5. Licence and sharing terms
 

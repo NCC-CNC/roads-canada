@@ -66,8 +66,8 @@ and fallbacks in `docs/decisions/0002-technology-stack.md`.
   (class footprint, isolation, largest-block check; note 12; needs the `abhfi_strict` run).
 
 - `uv run python src/roadless/{sk,pe}_roadless.py` and `nb_roadless.py --strict`: SK and PEI from the Poley
-  compilation (`poley.py` extracts it to `data/raw/poley2022/`); NB strict keeps Forest Roads F1 to F3
-  (issues #4, #31; note 19). Outputs stay gated until the licence is settled (issue #32).
+  compilation (`poley.py` extracts it to `data/raw/poley2022/`); NB strict keeps the higher Forest Roads
+  classes (issues #4, #31; note 19). Outputs and figures stay private until the licence is settled (issue #32).
 
 Keep `CONTRIBUTING.md` Setup in step.
 

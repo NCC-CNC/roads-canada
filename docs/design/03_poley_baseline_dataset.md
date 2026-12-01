@@ -14,7 +14,7 @@ R. Schuster and J. Ray, and holds three datasets plus a boundary file:
 
 | Part | Content | Size | Notes |
 | --- | --- | --- | --- |
-| Canada Roads Merged Dataset | Roads for every province and territory, merged from the best available sources | 13 GB as shapefiles, 2 GB as `roads.gdb` | 7,138,352 features, about 3.18 million km |
+| Canada Roads Merged Dataset | Roads for every province and territory, merged from the best available sources | 13 GB as shapefiles, 2 GB as `roads.gdb` | Millions of features |
 | OSM trails | OSM features with `fclass` bridleway, cycleway, footway, path, pedestrian or steps | 626,660 features | The classes the paper removed from roads; has `osm_id` |
 | Seismic lines | AB, BC (three layers), NT, SK, YK, plus a merged national file | 4.6 GB | See the seismic section |
 | Boundaries | Statistics Canada 2016 provincial and territorial polygons | 13 polygons | Usable as a clip layer |
@@ -29,7 +29,7 @@ The national shapefile is truncated. Its `.dbf` is 2,147,482,869 bytes, at the
 2 GiB shapefile limit, and it holds 2,091,025 features, about 29% of the
 total. The merged national seismic file hits the same limit and also failed
 its CRC check on extraction. The 13 per-province shapefiles sum to exactly
-7,138,352 features, matching `roads.gdb` (layer `roads_merge`), so use either
+the same features as `roads.gdb` (layer `roads_merge`), so use either
 of those.
 
 ## Schema
@@ -48,36 +48,26 @@ There are no construction, closure or status fields.
 
 ## Contents by source
 
-| `SOURCE_DS` | Features | km | Dominant classes (share of km) |
-| --- | --- | --- | --- |
-| NRN | 1,512,078 | 858,951 | secondary 53%, residential 18%, track 14% |
-| BC_DRA | 1,974,333 | 735,413 | unclassified 50%, track 39% |
-| AQRESEAU | 926,034 | 483,025 | track 91% |
-| OMNRF | 443,549 | 270,366 | track 99% |
-| ORNE | 523,020 | 210,235 | residential 65%, primary 18% |
-| AB_HFP | 451,597 | 152,068 | track 83% |
-| OSM | 448,098 | 95,692 | service 43%, track 33% |
-| MLI_20K_TL | 283,817 | 84,096 | track 82% |
-| SK_HFP | 160,552 | 74,578 | track 100% |
-| NSTDB | 198,373 | 66,927 | track 87% |
-| NB_FORESTROADS | 123,109 | 64,359 | not broken out |
-| STATSCAN | 46,197 | 36,826 | track 45%, residential 41% |
-| Other (NB added, NL, BEAD 2010 and 2015, ORNE_RESREC, PEI, Yukon) | 47,595 | 48,361 | resource-road layers |
+The merged layer is dominated by government sources (the NRN, BC DRA, Quebec
+AQReseau+, Ontario OMNRF and ORNE, the Alberta Human Footprint, and others),
+with smaller resource-road layers for several provinces. Per-source feature
+counts and lengths were compiled locally and are withheld from this public
+repository until the compilation's licence is settled (issue #32).
 
 Findings:
 
-- OSM supplies only about 3% of the length. Most of the baseline is
+- OSM supplies only a small share of the length. Most of the baseline is
   government data, so an OSM-only pipeline will not reproduce it. The gap is
   itself a measure of what OSM misses.
-- `track` is about half of all length (1.61 million km). The resource-road
-  layers arrive almost entirely as `track`.
+- `track` is about half of all length. The resource-road layers arrive almost
+  entirely as `track`.
 
 ## Data quality issues
 
 - `GEN_CLASS` casing is mixed. Motorway, Primary, Residential, Secondary,
   Service, Track, Trunk and Unknown each also appear in lowercase.
-- Typos: `unclassifed` (940,943 features, 368,735 km) beside `unclassified`,
-  and `seconday` (12,258 features) beside `secondary`.
+- Typos: `unclassifed` beside `unclassified`,
+  and `seconday` beside `secondary`.
 - `_link` classes use both spaces and underscores (`primary link`,
   `secondary_link`), and `bus guideway` variants appear.
 - Statistics Canada rows carry numeric codes in `ORIG_CLASS` with `GEN_CLASS`

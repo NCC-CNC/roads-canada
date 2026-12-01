@@ -1,7 +1,7 @@
 """Roadless-area metrics for Prince Edward Island: NRN plus PEI forest roads.
 
 PEI_FORESTROADS is the paper's only provincial source for PEI (note 17), held
-in the Poley compilation (`poley.py`); 921 km, no class or status field, so
+in the Poley compilation (`poley.py`); no class or status field, so
 there is no strict variant. It is the part not already covered by the NRN. Not
 for public release (issue #32).
 Usage: uv run python src/roadless/pe_roadless.py
