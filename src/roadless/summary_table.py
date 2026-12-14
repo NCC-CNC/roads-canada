@@ -24,14 +24,14 @@ ROWS = [
     ("QC", "Quebec", "quebec", "qc", "RQTT", "AQR"),
     ("NB", "New Brunswick", "new-brunswick", "nb", "NBRN + Forest Roads", None),
     ("NS", "Nova Scotia", "nova-scotia", "ns", "NSTDB", "NSTDB"),
-    ("PE", "Prince Edward Island", "prince-edward-island", "pe", "NRN + PEI forest roads (compilation)", None),
+    ("PE", "Prince Edward Island", "prince-edward-island", "pe", "NRN + PEI forest roads 2020", None),
     ("NL", "Newfoundland and Labrador", "newfoundland-and-labrador", "nl", "NRN + Resource Access Roads", None),
     ("YT", "Yukon", "yukon", "yt", "Road Network + Forest Resource Roads", None),
     ("NT", "Northwest Territories", "northwest-territories", "nt", "NRN + BEAD", None),
     ("NU", "Nunavut", "nunavut", None, "none (NRN, OSM only)", None),
 ]
 # Runs of the paper's own source edition, where it differs from the best-source run (ADR 0004).
-PAPER_EDITION = {"alberta": "abhfi2018"}
+PAPER_EDITION = {"alberta": "abhfi2018", "prince-edward-island": "pe2021"}
 
 
 def pct(label, slug):
