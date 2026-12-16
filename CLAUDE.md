@@ -65,9 +65,12 @@ and fallbacks in `docs/decisions/0002-technology-stack.md`.
 - `uv run python src/roadless/abhfi_diagnostics.py [outdir]`: why Alberta HFI 2023 differs from the paper
   (class footprint, isolation, largest-block check; note 12; needs the `abhfi_strict` run).
 
-- `uv run python src/roadless/{sk,pe}_roadless.py` and `nb_roadless.py --strict`: SK and PEI from the Poley
+- `uv run python src/roadless/sk_roadless.py` and `nb_roadless.py --strict`: SK from the Poley
   compilation (`poley.py` extracts it to `data/raw/poley2022/`); NB strict keeps the higher Forest Roads
   classes (issues #4, #31; note 19). Outputs and figures stay private until the licence is settled (issue #32).
+- `uv run python src/roadless/pe_roadless.py [--strict | --poley]`: PEI with the 2020 forest roads layer
+  supplied by the province under a distribution agreement (`data/raw/pei_forest_roads_2020/`, never commit it);
+  `--poley` is the paper's edition from the compilation (note 20, issue #32).
 
 Keep `CONTRIBUTING.md` Setup in step.
 

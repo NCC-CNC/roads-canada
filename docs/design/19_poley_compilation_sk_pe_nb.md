@@ -25,7 +25,8 @@ checked against the paper.
   difference from the public-source result in note 15.
 - **PEI** (`pe_roadless.py`). NRN plus the PEI forest roads layer. No class or
   status field, so no strict variant. The forest roads cut the roadless share
-  substantially.
+  substantially. Superseded as the default by the province's 2020 layer (note
+  20); this run is now `pe_roadless.py --poley`.
 - **NB** (`nb_roadless.py --strict`). The compilation keeps a class field on
   the Forest Roads that the public layer lacks (note 13). The strict variant
   keeps only the higher classes (the primary to limited-access forest roads)
